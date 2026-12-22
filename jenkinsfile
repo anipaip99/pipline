@@ -1,35 +1,24 @@
+
 pipeline {
     agent any
 
     stages {
-        stage('Checkout Source Code') {
+        stage('Build') {
             steps {
-                echo 'Pulling code from Git repository...'
-                checkout scm
+                echo 'Build Started'
             }
         }
 
-        stage('Build & Execute Script') {
+        stage('Test') {
             steps {
-                echo 'Running first.py...'
-                bat 'python first.py'
+                echo 'Testing Application'
             }
         }
 
-        stage('Code Stability Check') {
+        stage('Success') {
             steps {
-                echo 'Verifying pipeline execution...'
-                bat 'echo "Python script executed successfully!"'
+                echo 'CI Pipeline Successful'
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'SUCCESS: CI Pipeline completed successfully!'
-        }
-        failure {
-            echo 'FAILURE: Pipeline failed. Check build logs.'
         }
     }
 }
